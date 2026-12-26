@@ -1,0 +1,53 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact even-cycle chi RMFE width frontier via a difference encoder (columns x^i+x^(i+1), last column 1), coefficient formulas, and mixed-parity uniqueness; necessity kernel mechanism follows credited #2739 as disclosed in novelty.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "Exact width frontier for packing the chi map on an even cycle: for every even cycle length n>=4 and every width d, additive GF(2)-linear encoders of the two chi operands (the negated predecessor row and the row itself) into width-d binary polynomials, with an arbitrary decoder recovering all n chi outputs g_i=(not r_{i-1}) and r_i from the single unreduced product, exist if and only if n<=d. The root theorem states this in the same EthLib-anchored scaled form as the credited odd-cycle result: for even n>=4, P (n*LANES) (d*W+ROUNDS) iff n*LANES<=d*W+ROUNDS, where P is the chi-cycle packing predicate. Necessity is the kernel obstruction: an encoder kernel inside the cycle inputs is contained in {0, all-ones}, so width below n forces both encoders to kill the all-ones row and collides the rows e0 and all-ones+e0, whose chi outputs differ. Sufficiency is new for even cycles: the identity encoders of the odd-cycle construction provably collide on even cycles (already at n=4), so the second operand is packed by a difference encoder with columns x^i+x^(i+1) for i<n-1 and last column 1. Its product coefficients are p0=g0, p_m=eps+(r_m and not eps)+w_m for 1<=m<n and p_m=r_{m-n}+w_m for n<=m<2n-1, where eps=r_{n-1} and w_{2i+1}=r_i, w_{2i}=r_{i-1}; these formulas recover the row in each eps case and force the mixed case to be the zero/all-ones pair, so the chi outputs are determined. Optimal width therefore equals cycle length for even cycles too, with no parity premium: a Keccak GKR/sumcheck packing designer using chi-type cyclic AND packing budgets exactly the cycle length in encoder coefficients regardless of parity.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/even-cycle-rmfe-width-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/even-cycle-rmfe-width-frontier.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "kind": "lemma",
+  "limitations": "Encoders are additive GF(2)-linear, the standard RMFE class; nonlinear encoders are not classified. Only even cycle lengths n>=4 are claimed here (odd lengths are the credited #2739); multi-round chi composition is not claimed. No milestone or circuit AND-gate bound is asserted. The necessity kernel mechanism is the one already present in #2739; the new content is even-cycle attainability.",
+  "novelty": "This closes the even-cycle case that credited #2739 explicitly left undetermined: its limitations state only odd cycle lengths n>=3 are determined and even cycles are not claimed. The independent obstacle is that #2739's identity encoders collide on every even cycle (explicit collision already at n=4, rows 0010 and 0111 with different chi outputs), so parity was not known to be removable. The new mechanism is the difference encoder for the second operand (columns x^i+x^(i+1), last column 1) together with exact product-coefficient formulas and a mixed-parity uniqueness argument (the xor of the two rows is forced to all-ones through the high coefficients, leaving only the zero/all-ones ambiguity, which has the same chi output). The necessity direction reuses #2739's kernel-contained-in-{0,all-ones} obstruction and is not claimed as new; attainability at width n for even n, hence the exact iff, is the addition. It is not a channel-count slice of the five-channel RMFE results: the operands are linked by chi predecessor negation on a general even cycle, which is what makes the identity construction fail and the difference encoder necessary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2739",
+      "relationship": "Credited exact chi odd-cycle RMFE width frontier (odd n>=3, width d iff n<=d) with identity encoders; limitations explicitly leave even cycles undetermined. This submission proves the even n>=4 frontier with a difference encoder, since identity encoders collide on even cycles; necessity kernel mechanism is shared and disclosed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4196",
+      "relationship": "Credited unknown-position single-flip correction width nine/ten for five independent chi AND channels; different readout and fault model, no cycle-linked operands."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4054",
+      "relationship": "Credited exact width seven for single-coefficient-erasure RMFE of five chi AND channels; erasure model on independent channels, not chi-cycle packing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3639",
+      "relationship": "Credited asymmetric binary field RMFE width at least 2k lower bound; field multiplication with linear decoder, no construction and no chi predecessor structure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3313",
+      "relationship": "Credited arbitrary-decoder RMFE width frontier k+1 for independent AND channels; no linked chi operands or cycle parity phenomenon."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Credited #2739 determines odd chi cycles with identity encoders and leaves even cycles open. Brute-force check shows identity encoders collide on even cycles (n=4: rows 0010 vs 0111, different chi outputs; collision counts grow with n), while a difference encoder for the second operand (columns x^i+x^(i+1) for i<n-1, last column 1) has only the zero/all-ones product ambiguity for n=3..11. The coefficient formulas p_m=eps+(r_m and not eps)+w_m (1<=m<n) and p_m=r_{m-n}+w_m (n<=m<2n-1), w_{2i+1}=r_i, w_{2i}=r_{i-1}, were verified exhaustively for n<=11 and then proved in Lean by convolution linearity from the identity-product coefficient formulas; uniqueness splits on eps=r_{n-1} for the two rows, with the mixed case forcing row xor to all-ones via high coefficients. Necessity adapts #2739's kernel argument, disclosed in novelty.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2739",
+        "relationship": "Credited odd-cycle frontier and stated even-cycle gap; packing predicate, scaled EthLib anchor, and necessity kernel mechanism follow it, even-cycle difference-encoder construction is new here."
+      }
+    ]
+  },
+  "research_direction": "Exact GF(2) RMFE width frontier for Keccak chi even-cycle packing, general even n, via difference encoder",
+  "schema_version": 3,
+  "title": "Exact chi even-cycle RMFE width frontier: even n>=4 chi outputs pack at width d iff n<=d"
+}
