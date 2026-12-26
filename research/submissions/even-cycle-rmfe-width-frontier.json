@@ -43,7 +43,12 @@
     "sources": [
       {
         "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2739",
-        "relationship": "Credited odd-cycle frontier and stated even-cycle gap; packing predicate, scaled EthLib anchor, and necessity kernel mechanism follow it, even-cycle difference-encoder construction is new here."
+        "relationship": "Credited odd-cycle frontier and stated even-cycle gap; packing predicate, scaled EthLib anchor, and necessity kernel mechanism follow it, even-cycle difference-encoder construction is new here.",
+        "title": "Exact chi odd-cycle RMFE width frontier: odd n>=3 chi outputs pack at width d iff n<=d",
+        "authors": [
+          "zxxc840525616"
+        ],
+        "priority_evidence": "Credited keccak-proving PR #2739, merged 2026-12-20; limitations explicitly leave even cycles undetermined (read in full in corpus)."
       }
     ]
   },
